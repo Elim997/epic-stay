@@ -50,7 +50,7 @@ import { FaCity } from "react-icons/fa6";
 import { MdBalcony } from "react-icons/md";
 import { DatePickerWithRange } from "./DateRangePicker";
 import { DateRange } from "react-day-picker";
-import { differenceInCalendarDays, eachDayOfInterval } from "date-fns";
+import { differenceInCalendarDays, eachDayOfInterval, subDays } from "date-fns";
 import { Checkbox } from "../ui/checkbox";
 import { useAuth } from "@clerk/nextjs";
 import useBookRoom from "@/hooks/useBookRoom";
@@ -141,10 +141,12 @@ const RoomCard = ({ hotel, room, bookings = [] }: RoomCardProps) => {
     );
 
     roomBookings.forEach((booking) => {
-      const range = eachDayOfInterval({
-        start: new Date(booking.startDate),
-        end: new Date(booking.endDate),
-      });
+      const start = new Date(booking.startDate);
+      // The check-out day is not a booked night (the server allows a new stay to
+      // begin on it), so only disable the nights from check-in up to the day before.
+      const lastNight = subDays(new Date(booking.endDate), 1);
+      if (lastNight < start) return;
+      const range = eachDayOfInterval({ start, end: lastNight });
       dates = [...dates, ...range];
     });
     return dates;
