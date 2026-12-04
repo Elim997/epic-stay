@@ -9,10 +9,10 @@ const PrivacyPage = () => {
     <LegalPage title="Privacy Policy">
       <LegalSection title="1. Who we are">
         <p>
-          {LEGAL.brand} is operated by {LEGAL.entityName} (registration no.{" "}
-          {LEGAL.registrationNumber}), {LEGAL.address} (“we”, “us”). We are the
-          controller of the personal data described in this policy. Contact us
-          about privacy at {LEGAL.privacyEmail}.
+          {LEGAL.brand} is a demonstration project run by an individual
+          developer (“we”, “us”) for learning and portfolio purposes. It is not
+          a registered business. This policy explains what personal data the
+          demo handles. For privacy questions, contact {LEGAL.contact}.
         </p>
       </LegalSection>
 
@@ -86,8 +86,7 @@ const PrivacyPage = () => {
           Some providers above are based in, or process data in, countries
           outside your own (including the United States). Where required we
           rely on approved safeguards such as adequacy decisions or standard
-          contractual clauses. [LAWYER: confirm transfer mechanisms for each
-          provider and your jurisdiction.]
+          contractual clauses.
         </p>
       </LegalSection>
 
@@ -95,15 +94,15 @@ const PrivacyPage = () => {
         <ul>
           <li>Account data: until you delete your account.</li>
           <li>
-            Unpaid (abandoned) bookings: removed when you delete your account;
-            [LAWYER/OWNER: set an automatic clean-up period, e.g. 30 days].
+            Unpaid (abandoned) bookings: removed when you delete your account.
+            Demo data may also be wiped at any time.
           </li>
           <li>
-            Paid bookings: kept for [X] years for tax and accounting. If you
+            Paid bookings: kept while the demo runs. If you
             delete your account these records are kept but stripped of your
             name and email address.
           </li>
-          <li>Server logs: [X] days, as set by our hosting provider.</li>
+          <li>Server logs: for the period set by our hosting provider.</li>
         </ul>
       </LegalSection>
 
@@ -124,9 +123,8 @@ const PrivacyPage = () => {
             .
           </li>
           <li>
-            <strong>Access, correction or a copy of your data:</strong> email{" "}
-            {LEGAL.privacyEmail}. We will respond within one month (45 days
-            for California requests).
+            <strong>Access, correction or a copy of your data:</strong> contact{" "}
+            {LEGAL.contact}. We aim to respond within one month.
           </li>
           <li>
             <strong>Unsubscribe:</strong> we send no marketing email. Account
@@ -163,8 +161,8 @@ const PrivacyPage = () => {
 
       <LegalSection title="10. Changes and contact">
         <p>
-          We will post changes here and update the date above. Questions:{" "}
-          {LEGAL.privacyEmail}.
+          We will post changes here and update the date above. Questions: contact{" "}
+          {LEGAL.contact}.
         </p>
       </LegalSection>
     </LegalPage>

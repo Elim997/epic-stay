@@ -15,16 +15,12 @@ export const LegalPage = ({
           Last updated: {LEGAL.lastUpdated}
         </p>
       </header>
-      {LEGAL.showDraftNotice && (
-        <div
-          role="note"
-          className="rounded-md border border-amber-600 bg-amber-50 text-amber-950 p-3 text-sm"
-        >
-          <strong>Draft – not yet reviewed by a lawyer.</strong> Text in
-          [square brackets] must be replaced with your real details before
-          launch.
-        </div>
-      )}
+      <div
+        role="note"
+        className="rounded-md border border-amber-600 bg-amber-50 text-amber-950 p-3 text-sm"
+      >
+        <strong>Demo site.</strong> {LEGAL.demoNotice}
+      </div>
       {children}
     </article>
   );

@@ -9,22 +9,19 @@ const TermsPage = () => {
     <LegalPage title="Terms and Conditions">
       <LegalSection title="1. About these terms">
         <p>
-          These terms apply to your use of {LEGAL.brand}, operated by{" "}
-          {LEGAL.entityName} (registration no. {LEGAL.registrationNumber}),{" "}
-          {LEGAL.address}. Contact: {LEGAL.contactEmail}. By creating an
-          account or booking you agree to them. If you do not agree, do not use
-          the site.
+          These terms apply to your use of {LEGAL.brand}, a demonstration
+          project run by an individual developer, not a registered business.
+          Contact: {LEGAL.contact}. By creating an account or booking you agree
+          to them. If you do not agree, do not use the site.
         </p>
       </LegalSection>
 
       <LegalSection title="2. What EpicStay does">
         <p>
           {LEGAL.brand} lets hotel owners list hotels and rooms and lets
-          guests search and book them. [LAWYER/OWNER DECISION: say whether we
-          act only as an intermediary between guest and hotel, or as the seller
-          of the stay. This decides who is responsible for the stay, taxes,
-          refunds and consumer-law duties.] The hotel is responsible for the
-          accommodation itself.
+          guests search and book them. It is a demo: listings are examples,
+          no real stays are provided, and payments are made in Stripe’s test
+          mode (use a test card, never a real one).
         </p>
       </LegalSection>
 
@@ -47,8 +44,7 @@ const TermsPage = () => {
           <li>
             Prices are shown in US dollars per night for the dates you choose.
             The total shown before you pay is the amount charged.
-            [OWNER: state whether taxes, resort or tourist fees are included
-            or collected by the hotel on arrival.]
+            No taxes or extra fees are added in this demo.
           </li>
           <li>
             A room is reserved only after your payment succeeds and we show the
@@ -85,11 +81,6 @@ const TermsPage = () => {
             You must honour confirmed bookings and handle guest data only to
             provide the stay.
           </li>
-          <li>
-            [LAWYER: if you operate in the EU, marketplace rules may require
-            you to collect and display trader details (name, address, contact,
-            registration) for hotel owners. Add that here if so.]
-          </li>
         </ul>
       </LegalSection>
 
@@ -108,7 +99,7 @@ const TermsPage = () => {
           licence to host and display it on {LEGAL.brand} for as long as it is
           listed. The {LEGAL.brand} name, logo and software belong to us or our
           licensors. If you believe content infringes your rights, email{" "}
-          {LEGAL.contactEmail} with details and we will review it.
+          {LEGAL.contact} with details and we will review it.
         </p>
       </LegalSection>
 
@@ -120,7 +111,7 @@ const TermsPage = () => {
           for indirect or consequential losses. Nothing in these terms excludes
           liability that cannot be excluded by law (for example for death or
           personal injury caused by negligence, fraud, or your statutory
-          consumer rights). [LAWYER: set an appropriate liability cap.]
+          consumer rights).
         </p>
       </LegalSection>
 
@@ -144,8 +135,9 @@ const TermsPage = () => {
           and material changes will be announced on the site. You may stop
           using the service at any time. We may suspend or end access for
           breach of these terms. These terms are governed by{" "}
-          {LEGAL.governingLaw}. This does not remove mandatory consumer
-          protections from the country where you live.
+          the laws of the country where the developer lives. This does not
+          remove mandatory consumer protections from the country where you
+          live.
         </p>
       </LegalSection>
     </LegalPage>

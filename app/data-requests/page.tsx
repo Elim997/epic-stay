@@ -28,8 +28,8 @@ const DataRequestsPage = () => {
       </LegalSection>
       <LegalSection title="Get a copy of your data, or fix it">
         <p>
-          Email {LEGAL.privacyEmail} from the address on your account. We will
-          confirm your identity and reply within one month.
+          Contact {LEGAL.contact}. We will confirm your identity and aim to
+          reply within one month.
         </p>
       </LegalSection>
       <LegalSection title="Marketing emails">

@@ -1,5 +1,11 @@
 # Launch compliance checklist (drafting/audit help, not legal advice)
 
+> **Status: EpicStay is a demo site, not a real business.** The legal pages are
+> worded as demo notices (no entity, address, tax ID or contact email; payments in
+> Stripe test mode). Everything below about entity details, taxes, refunds and lawyer
+> review only matters if you turn this into a real service. Then: put the real details
+> in `lib/legal.ts` and the pages, remove the demo notice, and get a lawyer to review.
+
 Audited: https://epicstay.vercel.app and this repo, December 4, 2026.
 Items marked **LAWYER** need a qualified lawyer in the markets you sell in.
 
@@ -10,14 +16,14 @@ Items marked **LAWYER** need a qualified lawyer in the markets you sell in.
 | 1 | **Clerk is a development instance** (`picked-anemone-76.clerk.accounts.dev`, `pk_test_`). Dev instances are not for production and show a "development mode" banner. | **You**: create a Clerk production instance, set live keys in Vercel, configure the production domain. |
 | 2 | **Stripe is in test mode** (`pk_test_`). | **You**: switch to live keys only after business verification. |
 | 3 | **Guest personal data was sent to every visitor.** The public page `/hotel-details/:id` passed full booking rows (name, email, user id, payment id, price) to the browser. | **Fixed** in this branch (`actions/getBookings.ts`, with a regression test). |
-| 4 | **No privacy policy, terms, cookie policy or refund policy**, no footer, no business details. | **Drafted** in this branch. Replace every `[PLACEHOLDER]` in `lib/legal.ts` and the pages. **LAWYER** to approve, then set `showDraftNotice` to `false`. |
+| 4 | **No privacy policy, terms, cookie policy or refund policy**, no footer. | **Added** as demo notices in this branch. For a real launch: add business details, **LAWYER** review, replace the demo notice. |
 | 5 | **No way to delete personal data.** | **Added** `/data-requests` and `DELETE /api/account` (tests included). |
 | 6 | **No consent at checkout or sign-up.** | **Added** a required terms/refund/privacy checkbox before "Pay Now", and a notice on sign-up. Also enable Clerk's *Legal consent* option (Clerk dashboard, User & Authentication, Legal) with your Terms/Privacy URLs. |
 | 7 | **Direct page loads redirected to the home page** (`LocationFilter` ran on every route). This would have hidden the new legal pages from anyone opening a link or search result. | **Fixed** in this branch. |
 
 ## B. Decisions only you can make
 
-- Legal entity name, registration number, address, contact and privacy emails, tax/VAT ID, governing law.
+- (Real launch only) Legal entity name, registration number, address, contact and privacy emails, tax/VAT ID, governing law.
 - **Are you the seller or only an intermediary?** Today payments go to your own Stripe account for rooms owned by other hotels. That makes you the party taking the money. **LAWYER**: merchant-of-record or marketplace rules, payouts to hotels (Stripe Connect), who refunds, travel-agent licensing, package-travel rules.
 - Cancellation window and refund percentages (`/refunds` has bracketed defaults).
 - **Taxes and fees.** The site shows nightly price x nights and nothing else. Decide whether VAT, occupancy or tourist taxes are included, added, or paid at the hotel, then state it in the price breakdown. Hidden or late-added fees are a common enforcement target.
@@ -83,12 +89,12 @@ Still to do (manual, ideally with a screen reader and an automated tool such as 
 - **Live listings include "Hilton Hotel" and "Queen of Sheba Hotel"** (and test data). A listing that uses a real brand's name or photos without permission risks trademark and copyright claims. Remove demo/test hotels before launch, and only list hotels whose owners agree.
 - **Images**: hotel photos are uploaded by users. Terms now require upload rights, but you need a takedown process (contact email in Terms section 7). Any photo you downloaded from the web for testing (for example the Royal Beach test image) must not go to production.
 - **Fonts and icons**: Inter (SIL OFL, free to use), `lucide-react` (ISC), `react-icons` (mixed licences, each set permissive; keep attribution files if you ship them), shadcn/ui and Radix (MIT). The logo (`public/logo.png`): confirm you own it. `public/next.svg` and `public/vercel.svg` are unused starter files; delete them.
-- Business details now render in the footer from `lib/legal.ts`. Fill them in.
+- The footer shows only "© year EpicStay · Demo site". Add business details if this becomes real.
 
 ## G. Before launch, in order
 
 1. Clerk production instance and live Stripe keys (section A1, A2).
-2. Fill `lib/legal.ts`; LAWYER review of `/privacy`, `/terms`, `/cookies`, `/refunds`; then set `showDraftNotice: false`.
+2. Add real business details in `lib/legal.ts` and the pages; LAWYER review of `/privacy`, `/terms`, `/cookies`, `/refunds`; remove the demo notice.
 3. Delete demo/test data from the production database.
 4. Run Lighthouse/axe, fix what they flag, and test with keyboard only.
 5. Re-check cookies on the live site and update `/cookies`.

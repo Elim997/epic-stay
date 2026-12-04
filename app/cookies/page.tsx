@@ -75,9 +75,9 @@ const CookiesPage = () => {
           </table>
         </div>
         <p className="text-sm">
-          [LAWYER/OWNER: cookie names and lifetimes are set by third parties
-          and can change. Re-check them in your browser’s developer tools on
-          the live site before launch.]
+          Cookie names and lifetimes are set by third parties and can change.
+          You can see exactly what is stored in your browser’s developer
+          tools.
         </p>
       </LegalSection>
       <LegalSection title="Your choices">

@@ -1,19 +1,14 @@
-// Business details shown in the footer and the legal pages.
+// Shared text for the footer and the legal pages.
 //
-// Every bracketed value is a PLACEHOLDER. Replace each one with your real details
-// before launch (a lawyer should confirm the entity name, address and governing law).
-// Search the repo for "[" in this file, and for LEGAL. to find where they are used.
+// EpicStay is a demo project, not a real business, so there is no legal entity,
+// address or tax ID. If it ever becomes a real service, add those details here and
+// have a lawyer review the legal pages (see docs/LAUNCH_COMPLIANCE_CHECKLIST.md).
 export const LEGAL = {
   brand: "EpicStay",
-  entityName: "[LEGAL ENTITY NAME]",
-  registrationNumber: "[COMPANY REGISTRATION NUMBER]",
-  address: "[REGISTERED ADDRESS]",
-  contactEmail: "[CONTACT EMAIL]",
-  privacyEmail: "[PRIVACY / DATA REQUESTS EMAIL]",
-  taxId: "[VAT / TAX ID, IF REGISTERED]",
-  governingLaw: "[GOVERNING LAW AND COURTS, e.g. the laws of ... and the courts of ...]",
-  lastUpdated: "December 4, 2026 (draft)",
-  // While true, every legal page shows a banner saying it is an unreviewed draft.
-  // Set to false only after a lawyer has reviewed and approved the texts.
-  showDraftNotice: true,
+  lastUpdated: "December 4, 2026",
+  // Who to contact: there is no support inbox for a demo.
+  contact: "the developer of this demo site",
+  // Shown at the top of every legal page.
+  demoNotice:
+    "EpicStay is a demonstration project, not a real business. No real bookings are taken and payments run in Stripe’s test mode. These pages show the standards a real hotel-booking site would follow.",
 } as const;

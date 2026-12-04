@@ -9,19 +9,19 @@ const RefundsPage = () => {
     <LegalPage title="Cancellation & Refund Policy">
       <LegalSection title="1. Summary">
         <p>
-          [OWNER DECISION – defaults below are suggestions.] You can cancel a
-          paid booking free of charge up to [7] days before check-in for a
-          full refund. After that the booking is [non-refundable / refundable
-          at [X]%]. The total price is shown before you pay and is the amount
-          charged.
+          This is a demo: payments use Stripe’s test mode, so no real money is
+          charged and there is nothing to refund. The rules below show how a
+          real policy would work. You can cancel a paid booking free of charge
+          up to 7 days before check-in for a full refund. After that the
+          booking is non-refundable. The total price is shown before you pay
+          and is the amount charged.
         </p>
       </LegalSection>
 
       <LegalSection title="2. How to cancel">
         <p>
-          Email {LEGAL.contactEmail} from the address on your booking with the
-          hotel name and dates. Cancellation is not yet available inside the
-          site. We will confirm by email.
+          Contact {LEGAL.contact} with the hotel name and dates. Cancellation
+          is not yet available inside the site.
         </p>
       </LegalSection>
 
@@ -40,7 +40,7 @@ const RefundsPage = () => {
       <LegalSection title="4. How refunds are paid">
         <p>
           Refunds go back to the original payment method through Stripe,
-          usually within [5–10] business days of approval; your bank may take
+          usually within 5–10 business days of approval; your bank may take
           longer to show it. We refund the amount charged in the original
           currency. Bank or currency-conversion fees charged by your own bank
           are outside our control.
@@ -58,10 +58,9 @@ const RefundsPage = () => {
       <LegalSection title="6. Your legal rights">
         <p>
           Nothing in this policy limits rights you have under consumer law
-          where you live. [LAWYER: in the EU/UK, accommodation booked for
-          specific dates is generally exempt from the 14-day right of
-          withdrawal, but this must be stated clearly before purchase. Confirm
-          the wording, plus any local rules for your market.]
+          where you live. In the EU and UK, accommodation booked for specific
+          dates is generally exempt from the 14-day right of withdrawal, which
+          is why the cancellation window above applies instead.
         </p>
       </LegalSection>
 
