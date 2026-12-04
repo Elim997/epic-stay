@@ -14,7 +14,7 @@ const NavBar = () => {
   const { userId } = useAuth();
   return (
     <div
-      className="sticky top-0 border 
+      className="sticky top-0 z-40 border 
     border-b-primary/10 bg-secondary"
     >
       <Container>
