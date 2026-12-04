@@ -24,6 +24,7 @@ import {
   Wine,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
 import useLocation from "@/hooks/useLocation";
@@ -47,12 +48,23 @@ const HotelCard = ({ hotel }: { hotel: HotelWithRooms }) => {
           <Image
             fill
             src={hotel.image}
-            alt={hotel.title}
+            alt={`Photo of ${hotel.title}`}
             className="w-full h-full object-cover"
           />
         </div>
         <div className="flex-1 flex flex-col justify-between h-[210px] gap-1 p-1 py-2 text-sm">
-          <h3 className="font-semibold text-xl">{hotel.title}</h3>
+          <h3 className="font-semibold text-xl">
+            {isMyHotels ? (
+              hotel.title
+            ) : (
+              <Link
+                href={`/hotel-details/${hotel.id}`}
+                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+              >
+                {hotel.title}
+              </Link>
+            )}
+          </h3>
           <div className="text-primary/90">
             {hotel.description.substring(0, 45)}
           </div>
@@ -63,57 +75,68 @@ const HotelCard = ({ hotel }: { hotel: HotelWithRooms }) => {
             <div className="flex flex-col-2 md:flex-col-2 gap-4 p-1 py-2">
               {hotel.gym && (
                 <AmenitiyItem>
-                  <Dumbbell className="size-4" />
+                  <Dumbbell className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Gym</span>
                 </AmenitiyItem>
               )}
               {hotel.bar && (
                 <AmenitiyItem>
-                  <Wine className="size-4" />
+                  <Wine className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Bar</span>
                 </AmenitiyItem>
               )}
               {hotel.elevator && (
                 <AmenitiyItem>
-                  <FaElevator className="size-4" />
+                  <FaElevator className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Elevator</span>
                 </AmenitiyItem>
               )}
               {hotel.freeWifi && (
                 <AmenitiyItem>
-                  <Wifi className="size-4" />
+                  <Wifi className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Free Wifi</span>
                 </AmenitiyItem>
               )}
               {hotel.spa && (
                 <AmenitiyItem>
-                  <FaHandSparkles className="size-4" />
+                  <FaHandSparkles className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Spa</span>
                 </AmenitiyItem>
               )}
               {hotel.safe && (
                 <AmenitiyItem>
-                  <Vault className="size-4" />
+                  <Vault className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Safe</span>
                 </AmenitiyItem>
               )}
               {hotel.resturant && (
                 <AmenitiyItem>
-                  <UtensilsCrossed className="size-4" />
+                  <UtensilsCrossed className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Restaurant</span>
                 </AmenitiyItem>
               )}
               {hotel.WheelchairAccess && (
                 <AmenitiyItem>
-                  <Accessibility className="size-4" />
+                  <Accessibility className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Wheelchair accessible</span>
                 </AmenitiyItem>
               )}
               {hotel.petFriendly && (
                 <AmenitiyItem>
-                  <MdOutlinePets className="size-4" />
+                  <MdOutlinePets className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Pet friendly</span>
                 </AmenitiyItem>
               )}
               {hotel.parking && (
                 <AmenitiyItem>
-                  <FaSquareParking className="size-4" />
+                  <FaSquareParking className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Parking</span>
                 </AmenitiyItem>
               )}
               {hotel.swimmingPool && (
                 <AmenitiyItem>
-                  <FaPersonSwimming className="size-4" />
+                  <FaPersonSwimming className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Swimming pool</span>
                 </AmenitiyItem>
               )}
             </div>

@@ -10,7 +10,7 @@ import {
 
 import { HotelWithRooms } from "@/components/hotel/AddHotelForm";
 import useLocation from "@/hooks/useLocation";
-import { Booking } from "@prisma/client";
+import type { PublicBooking } from "@/actions/getBookings";
 import {
   Accessibility,
   Dumbbell,
@@ -29,7 +29,7 @@ const HotelDetailsClient = ({
   bookings,
 }: {
   hotel: HotelWithRooms;
-  bookings?: Booking[];
+  bookings?: PublicBooking[];
 }) => {
   const { getCountryByCode, getStateByCode } = useLocation();
   const country = getCountryByCode(hotel.country);
@@ -41,7 +41,7 @@ const HotelDetailsClient = ({
         <Image
           fill
           src={hotel.image}
-          alt={hotel.title}
+          alt={`Photo of ${hotel.title}`}
           className="object-cover"
         />
       </div>
@@ -92,7 +92,7 @@ const HotelDetailsClient = ({
             )}
             {hotel.resturant && (
               <AmenitiyItem>
-                <UtensilsCrossed className="size-4" /> Restarunt
+                <UtensilsCrossed className="size-4" /> Restaurant
               </AmenitiyItem>
             )}
             {hotel.WheelchairAccess && (

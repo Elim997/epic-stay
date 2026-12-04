@@ -21,7 +21,8 @@ import {
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/components/ui/use-toast";
-import { Booking, Hotel, Room } from "@prisma/client";
+import { Hotel, Room } from "@prisma/client";
+import type { PublicBooking } from "@/actions/getBookings";
 import axios from "axios";
 import {
   AirVent,
@@ -60,7 +61,7 @@ interface RoomCardProps {
     rooms: Room[];
   };
   room: Room;
-  bookings?: Booking[];
+  bookings?: PublicBooking[];
 }
 
 const RoomCard = ({ hotel, room, bookings = [] }: RoomCardProps) => {

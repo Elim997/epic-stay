@@ -16,6 +16,8 @@ const SearchInput = () => {
   const debounceValue = useDebounceValue<string>(value);
 
   useEffect(() => {
+    // Mounted in the root layout: only push search params on the home page.
+    if (pathname !== "/") return;
     const query = {
       title: debounceValue,
     };
@@ -27,6 +29,7 @@ const SearchInput = () => {
       { skipNull: true, skipEmptyString: true }
     );
     router.push(url);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- pathname is read only; re-running on navigation would add history entries
   }, [debounceValue, router]);
 
   const onChange: ChangeEventHandler<HTMLInputElement> = (e) => {
@@ -37,8 +40,9 @@ const SearchInput = () => {
 
   return (
     <div className="relative sm:block hidden">
-      <Search className="absolute h-4 w-4 top-3 left-4 text-muted-foreground" />
+      <Search aria-hidden="true" className="absolute h-4 w-4 top-3 left-4 text-muted-foreground" />
       <Input
+        aria-label="Search hotels"
         value={value}
         onChange={onChange}
         placeholder="Search"

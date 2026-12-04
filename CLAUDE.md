@@ -13,7 +13,7 @@ npx prisma db push   # Sync schema to database (no migration files — uses db p
 npx prisma studio    # Browse database in browser UI
 ```
 
-There are no tests configured in this project.
+Tests use Vitest (`npm test`, config in `vitest.config.ts`); tests are colocated as `*.test.ts` next to the code.
 
 ## Architecture
 

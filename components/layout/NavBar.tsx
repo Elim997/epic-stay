@@ -2,6 +2,7 @@
 import { UserButton, useAuth } from "@clerk/nextjs";
 import Container from "../Container";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "../ui/button";
 import SearchInput from "../SearchInput";
@@ -18,13 +19,10 @@ const NavBar = () => {
     >
       <Container>
         <div className="flex justify-between items-center">
-          <div
-            className="flex items-center ga[-1 cursor-pointer"
-            onClick={() => router.push("/")}
-          >
-            <Image src="/logo.png" alt="logo" width={30} height={30}></Image>
-            <div className="font-bold text-x1">EpicStay</div>
-          </div>
+          <Link href="/" className="flex items-center gap-1">
+            <Image src="/logo.png" alt="" width={30} height={30}></Image>
+            <span className="font-bold text-xl">EpicStay</span>
+          </Link>
           <SearchInput />
           <div className="flex gap-3 items-center">
             <div>

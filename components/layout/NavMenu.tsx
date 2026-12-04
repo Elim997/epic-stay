@@ -17,8 +17,8 @@ export function NavMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <ChevronsDownUpIcon />
+        <Button variant="ghost" size="icon" aria-label="Open menu">
+          <ChevronsDownUpIcon aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
