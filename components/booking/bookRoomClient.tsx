@@ -40,7 +40,7 @@ const BookRoomClient = () => {
   if (pageLoaded && !paymentSuccess && (!bookingRoomData || !clientSecret))
     return (
       <div className="flex items-center flex-col gap-4">
-        <div className="text-rose-500">
+        <div className="text-rose-700 dark:text-rose-400">
           Oops! this page could not load properly
         </div>
         <div className="flex items-center  gap-4">
@@ -66,7 +66,7 @@ const BookRoomClient = () => {
   if (paymentSuccess)
     return (
       <div className="flex items-center flex-col gap-4">
-        <div className="text-teal-500 text-center">Payment Success</div>
+        <div className="text-teal-700 dark:text-teal-400 text-center">Payment Success</div>
         <Button
           onClick={() => {
             router.push("/my-bookings");

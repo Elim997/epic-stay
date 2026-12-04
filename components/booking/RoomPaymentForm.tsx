@@ -12,6 +12,8 @@ import { useToast } from "../ui/use-toast";
 import moment from "moment";
 import { Separator } from "../ui/separator";
 import { Button } from "../ui/button";
+import { Checkbox } from "../ui/checkbox";
+import Link from "next/link";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
@@ -67,6 +69,7 @@ const RoomPaymentForm = ({
   const stripe = useStripe();
   const elements = useElements();
   const [isLoading, setIsLoading] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
   useEffect(() => {
@@ -82,6 +85,7 @@ const RoomPaymentForm = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!agreed) return;
     setIsLoading(true);
 
     if (!stripe || !elements || !bookingRoomData) {
@@ -188,7 +192,7 @@ const RoomPaymentForm = ({
           <div>You will check in on {startDate}</div>
           <div>You will check out on {endDate}</div>
           {bookingRoomData?.breakfastIncluded && (
-            <div>You will be served breakfast each day at 8 AM</div>
+            <div>Breakfast is included for each night of your stay</div>
           )}
         </div>
         <Separator />
@@ -199,6 +203,9 @@ const RoomPaymentForm = ({
             </div>
           )}
           Total Price: ${bookingRoomData?.totalPrice}
+          <div className="text-xs font-normal mt-1">
+            This is the total amount you will be charged now, in USD.
+          </div>
         </div>
       </div>
       {isLoading && (
@@ -208,7 +215,30 @@ const RoomPaymentForm = ({
           <AlertDescription>Please stay on this page</AlertDescription>
         </Alert>
       )}
-      <Button disabled={isLoading}>
+      <div className="flex items-start gap-2 mb-4">
+        <Checkbox
+          id="accept-terms"
+          checked={agreed}
+          onCheckedChange={(value) => setAgreed(value === true)}
+          className="mt-1"
+        />
+        <label htmlFor="accept-terms" className="text-sm">
+          I have read and agree to the{" "}
+          <Link href="/terms" target="_blank" className="underline">
+            Terms and Conditions
+          </Link>{" "}
+          and the{" "}
+          <Link href="/refunds" target="_blank" className="underline">
+            Cancellation &amp; Refund Policy
+          </Link>
+          , and I understand how my data is used as described in the{" "}
+          <Link href="/privacy" target="_blank" className="underline">
+            Privacy Policy
+          </Link>
+          .
+        </label>
+      </div>
+      <Button disabled={isLoading || !agreed}>
         {isLoading ? "Processing Payment" : "Pay Now"}
       </Button>
     </form>

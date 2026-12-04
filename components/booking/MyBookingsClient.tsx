@@ -253,11 +253,11 @@ const MyBookingsClient: React.FC<MyBookingsClientProps> = ({ booking }) => {
             <div>Check Out: {endDate}</div>
             {booking.breakfastIncluded && <div>Breakfast will be served</div>}
             {booking.paymentStatus ? (
-              <div className="text-teal-500">
+              <div className="text-teal-700 dark:text-teal-400">
                 Paid ${booking.totalPrice} - Room Reserved
               </div>
             ) : (
-              <div className="text-rose-500">
+              <div className="text-rose-700 dark:text-rose-400">
                 Not Paid ${booking.totalPrice} - Room not Reserved
               </div>
             )}

@@ -46,6 +46,9 @@ const LocationFilter = () => {
   }, [country, state]);
 
   useEffect(() => {
+    // This component lives in the root layout, so it mounts on every page. Without
+    // this guard it redirected any page you opened directly (e.g. /privacy) to "/".
+    if (pathname !== "/") return;
     if (country === "" && state === "" && city === "") return router.push("/");
     let currentQuery: any = {};
     if (params) {
@@ -100,7 +103,7 @@ const LocationFilter = () => {
       <div className="flex gap-2 md:gap-4 items-center justify-center text-sm">
         <div>
           <Select onValueChange={(value) => setCountry(value)} value={country}>
-            <SelectTrigger className="bg-background">
+            <SelectTrigger className="bg-background" aria-label="Country">
               <SelectValue placeholder="Country" />
             </SelectTrigger>
             <SelectContent>
@@ -116,7 +119,7 @@ const LocationFilter = () => {
         </div>
         <div>
           <Select onValueChange={(value) => setState(value)} value={state}>
-            <SelectTrigger className="bg-background">
+            <SelectTrigger className="bg-background" aria-label="State">
               <SelectValue placeholder="State" />
             </SelectTrigger>
             <SelectContent>
@@ -133,7 +136,7 @@ const LocationFilter = () => {
         </div>
         <div>
           <Select onValueChange={(value) => setCity(value)} value={city}>
-            <SelectTrigger className="bg-background">
+            <SelectTrigger className="bg-background" aria-label="City">
               <SelectValue placeholder="City" />
             </SelectTrigger>
             <SelectContent>
