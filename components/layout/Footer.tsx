@@ -22,9 +22,7 @@ const Footer = () => {
           ))}
         </nav>
         <p className="mt-3 text-primary/80">
-          © {new Date().getFullYear()} {LEGAL.entityName} (reg. no.{" "}
-          {LEGAL.registrationNumber}) · {LEGAL.address} · {LEGAL.contactEmail}
-          {" · "}Tax ID: {LEGAL.taxId}
+          © {new Date().getFullYear()} {LEGAL.brand} · Demo site
         </p>
       </Container>
     </footer>
